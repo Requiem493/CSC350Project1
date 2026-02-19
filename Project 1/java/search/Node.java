@@ -32,7 +32,7 @@ public class Node implements Comparable<Node>{
 	private double pathCost;
 	private int depth;
 	private int id; // used only for comparison and hashing. A node is less than another node if its ID is lower.
-
+	ArrayList<Node> nodelist = new ArrayList<Node>();
 	private static int nextID = 1;
 	
 	/**
@@ -50,7 +50,7 @@ public class Node implements Comparable<Node>{
 		this.depth = 0;
 		this.id = nextID;
 		nextID++;
-		
+
 		if(parent != null)
 			this.depth = parent.depth + 1;
 	}
@@ -116,12 +116,12 @@ public class Node implements Comparable<Node>{
 	public ArrayList<Node> expand(Problem problem){
 		ArrayList<Tuple> successors = problem.successor(this.state);
 		
-		ArrayList<Node> nodelist = new ArrayList<Node>();
+		
 		
 		for(Tuple tuple:successors){
 			Action act = tuple.getAction();
 			State next = tuple.getState();
-			nodelist.add(new Node(next, this, act, problem.pathCost(this.pathCost, this.state, act, next)));
+			this.nodelist.add(new Node(next, this, act, problem.pathCost(this.pathCost, this.state, act, next)));
 		}
 		
 		return nodelist;
