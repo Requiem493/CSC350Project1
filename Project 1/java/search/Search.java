@@ -1,7 +1,9 @@
 package search;
 
 import java.util.HashSet;
+import java.util.LinkedList;
 import java.util.List;
+import java.util.Queue;
 import java.util.Set;
 import java.util.Stack;
 
@@ -38,9 +40,40 @@ public class Search {
 	/* DO NOT MODIFY THE HEADERS OF ANY OF THESE FUNCTIONS */
 
 	// Uninformed Search algorithms
+	
+	public static Node breadthFirstSearch(Problem problem){
+		Node startNode = new Node(problem.getInitial());
 
-	public static Node breadthFirstSearch(Problem problem) {
-		// YOUR CODE HERE
+		if (problem.goalTest(startNode.getState())) {
+			return startNode;
+		}
+		
+		Queue<Node> frontier = new LinkedList<>();
+    	frontier.add(startNode);
+
+		HashSet<State> explored = new HashSet<>();
+    	explored.add(startNode.getState());
+
+		int nodesVisited = 0;
+    
+		while (!frontier.isEmpty()) {
+			Node current = frontier.poll(); // removes from front of queue
+			nodesVisited++;
+        
+        for (Node child : current.expand(problem)) {
+            if (problem.goalTest(child.getState())) {
+                System.out.printf("Total cost: " + child, "\nNodes visited: " + nodesVisited);
+                return child;
+            }
+            
+            if (!explored.contains(child.getState())) {
+                explored.add(child.getState());
+                frontier.add(child);
+            }
+        }
+    }
+
+		System.out.println("No solution found.");
 		return null;
 	}
 

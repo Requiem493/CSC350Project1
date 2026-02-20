@@ -1,9 +1,9 @@
 package search;
 
-import subway.SubwayMap;
-import subway.Station;
 import java.util.ArrayList;
 import subway.Link;
+import subway.Station;
+import subway.SubwayMap;
 
 public class SearchProblem extends Problem{
     private SubwayMap map;
