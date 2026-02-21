@@ -1,11 +1,13 @@
 package search;
 
+import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Queue;
 import java.util.Set;
 import java.util.Stack;
+import java.util.PriorityQueue;
 
 /**
  * This code is adapted from search.py in the AIMA Python implementation, which
@@ -77,7 +79,7 @@ public class Search {
 		return null;
 	}
 
-	public static Node depthFirstSearch(Problem problem) {
+	public static Node depthFirstSearch(SearchProblem problem) {
 		// YOUR CODE HERE
 		Stack<Node> frontier = new Stack<>();
 		Set<Object> explored = new HashSet<>();
@@ -110,14 +112,39 @@ public class Search {
 		return null; // No solution found
 	}
 
-	public static Node uniformCostSearch(Problem problem) {
+	public static Node uniformCostSearch(SearchProblem problem) {
+		
+		System.out.println(problem.initial);
+		Node root = new Node(problem.getInitial());
+		List<State> explored = new ArrayList<>();
+		PriorityQueue<Node> priorityQueue = new PriorityQueue<>((a, b) -> Double.compare(a.getPathCost(), b.getPathCost()));
+		
 		// YOUR CODE HERE
+		priorityQueue.add(root);
+
+		while (!priorityQueue.isEmpty()) {
+			Node current = priorityQueue.poll();
+
+			if (problem.goalTest(current.getState())) {
+				System.out.println("Goal was reached!");
+				return current;
+			}
+
+			explored.add(current.getState());
+
+			for (Node child : current.expand(problem)) {
+				if (!explored.contains(child.getState())) {
+					priorityQueue.add(child);
+				}
+			}
+		}
 		return null;
-	}
+	
+}
 
 	// Informed (Heuristic) Search
 
-	public static Node aStarSearch(Problem problem) {
+	public static Node aStarSearch(SearchProblem problem) {
 		// YOUR CODE HERE
 		return null;
 	}
@@ -132,7 +159,7 @@ public class Search {
 		String start = args[2];
 		String goal = args[3];
 
-		Problem problem = null;
+		SearchProblem problem = null;
 
 		Node solution = null;
 		if (algorithm.equals("dfs")) {
