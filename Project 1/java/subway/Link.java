@@ -13,6 +13,7 @@ public class Link{
 		line = l;
 	}
 	
+	@Override
 	public String toString(){
 		return start.toString() + "<-->" + end.toString() + "(" + line + ")";
 	}

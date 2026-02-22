@@ -4,12 +4,13 @@ package search;
 ONE OR MORE OF THE PROBLEM TYPES */
 
 public class Action{
-	private String name;
+	private final String name;
 	
 	public Action(String n){
 		this.name = n;
 	}
 	
+	@Override
 	public String toString(){
 		return "Action: "+name;
 	}
@@ -22,6 +23,7 @@ public class Action{
 		return (this.name.equals(other.name));
 	}
 	
+	@Override
 	public boolean equals(Object other){
 		if(!(other instanceof Action))
 			return false;
@@ -32,6 +34,7 @@ public class Action{
 		return this.name.equals(a.name);
 	}
 	
+	@Override
 	public int hashCode(){
 		return name.hashCode();
 	}

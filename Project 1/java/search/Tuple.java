@@ -1,8 +1,8 @@
 package search;
 
 public class Tuple{
-	private Action action;
-	private State state;
+	private final Action action;
+	private final State state;
 	
 	public Tuple(Action act, State st){
 		this.action = act;
@@ -17,7 +17,8 @@ public class Tuple{
 		return this.state;
 	}
 	
-	public String toString(){
+	@Override
+	public final String toString(){
 		return "("+this.action+", "+this.state+")";
 	}
 }
